@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Inicio</title> 
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="search-section">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="buscador-inicio" placeholder="Buscar productos...">
+            </div>
+        </section>
+
+        <section class="product-category" id="sec-spray">
+            <h2>Spray</h2>
+            <div class="carousel-container">
+                <button class="arrow left">&lt;</button>
+                <div class="cards-wrapper">
+                    <div class="card"><img src="spray 1.jpg" alt="Spray 1"></div>
+                    <div class="card"><img src="spray 2.jpg" alt="Spray 2"></div>
+                    <div class="card"><img src="spray 3.jpg" alt="Spray 3"></div>
+                    <div class="card"><img src="spray 4.jpg" alt="Spray 4"></div>
+                    <div class="card"><img src="spray 5.jpg" alt="Spray 5"></div>
+                    <div class="card"><img src="spray 6.jpg" alt="Spray 6"></div>
+                </div>
+                <button class="arrow right">&gt;</button>
+            </div>
+        </section>
+
+        <section class="product-category" id="sec-ofertas">
+            <h2>Ofertas</h2>
+            <div class="carousel-container">
+                <button class="arrow left">&lt;</button>
+                <div class="cards-wrapper">
+                    <div class="card"><img src="oferta 1.jpg" alt="Oferta 1"></div>
+                    <div class="card"><img src="maquillajes 4.jpg" alt="Oferta 2"></div>
+                    <div class="card"><img src="maquillajes 2.jpg" alt="Oferta 3"></div>
+                    <div class="card"><img src="spray 1.jpg" alt="Oferta 4"></div>
+                    <div class="card"><img src="spray 3.jpg" alt="Oferta 5"></div>
+                    <div class="card"><img src="zapatos 4.jpg" alt="Oferta 6"></div>
+                </div>
+                <button class="arrow right">&gt;</button>
+            </div>
+        </section>
+
+        <section class="product-category" id="sec-maquillajes">
+            <h2>Maquillajes</h2>
+            <div class="carousel-container">
+                <button class="arrow left">&lt;</button>
+                <div class="cards-wrapper">
+                    <div class="card"><img src="maquillajes 1.jpg" alt="Maquillaje 1"></div>
+                    <div class="card"><img src="maquillajes 2.jpg" alt="Maquillaje 2"></div>
+                    <div class="card"><img src="maquillajes 3.jpg" alt="Maquillaje 3"></div>
+                    <div class="card"><img src="maquillajes 4.jpg" alt="Maquillaje 4"></div>
+                    <div class="card"><img src="maquillajes 5.jpg" alt="Maquillaje 5"></div>
+                    <div class="card"><img src="maquillajes 6.jpg" alt="Maquillaje 6"></div>
+                </div>
+                <button class="arrow right">&gt;</button>
+            </div>
+        </section>
+
+        <section class="product-category" id="sec-calzado">
+            <h2>Calzado</h2>
+            <div class="carousel-container">
+                <button class="arrow left">&lt;</button>
+                <div class="cards-wrapper">
+                    <div class="card"><img src="zapatos 1.jpg" alt="Zapato 1"></div>
+                    <div class="card"><img src="zapatos 2.jpg" alt="Zapato 2"></div>
+                    <div class="card"><img src="zapatos 3.jpg" alt="Zapato 3"></div>
+                    <div class="card"><img src="zapatos 4.jpg" alt="Zapato 4"></div>
+                    <div class="card"><img src="zapatos 5.jpg" alt="Zapato 5"></div>
+                    <div class="card"><img src="zapatos 6.jpg" alt="Zapato 6"></div>
+                </div>
+                <button class="arrow right">&gt;</button>
+            </div>
+        </section>
+
+        <section class="seccion-corny" id="pedido-corny">
+            <div class="tarjeta-corny">
+                <span class="badge-corny">EN VIVO DESDE BALTIMORE</span>
+                <h2>¡Pedí tu tema para el Show de Corny Collins!</h2>
+                <p class="subtitulo-corny">
+                    Dejá tus datos y mandá la canción que querés escuchar y bailar en la pista.
+                </p>
+
+                <form id="form-corny" class="form-corny">
+                    <div class="fila-campos">
+                        <div class="campo-corny">
+                            <label for="nombre-fan">Nombre</label>
+                            <input type="text" id="nombre-fan" placeholder="Ej: Tracy" required>
+                        </div>
+
+                        <div class="campo-corny">
+                            <label for="apellido-fan">Apellido</label>
+                            <input type="text" id="apellido-fan" placeholder="Ej: Turnblad" required>
+                        </div>
+                    </div>
+
+                    <div class="fila-campos">
+                        <div class="campo-corny">
+                            <label for="barrio-fan">Barrio / Ciudad</label>
+                            <input type="text" id="barrio-fan" placeholder="Ej: Haedo / Baltimore" required>
+                        </div>
+
+                        <div class="campo-corny">
+                            <label for="momento-show">Momento del show</label>
+                            <select id="momento-show">
+                                <option value="Pista abierta y baile">Pista abierta y baile</option>
+                                <option value="Consejo del Día">Consejo del Día</option>
+                                <option value="Lento para dedicar">Lento para dedicar</option>
+                                <option value="Cierre explosivo con spray">Cierre explosivo con spray</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fila-campos">
+                        <div class="campo-corny">
+                            <label for="cancion-pedida">Canción que querés que suene</label>
+                            <input type="text" id="cancion-pedida" placeholder="Ej: You Can't Stop the Beat" required>
+                        </div>
+
+                        <div class="campo-corny">
+                            <label for="artista-cancion">Artista o banda</label>
+                            <input type="text" id="artista-cancion" placeholder="Ej: Corny Collins & Co." required>
+                        </div>
+                    </div>
+
+                    <div class="campo-corny">
+                        <label for="dedicatoria-corny">Saludo o dedicatoria para Corny</label>
+                        <input type="text" id="dedicatoria-corny" placeholder="Ej: ¡Para todas las chicas con peinado alto!">
+                    </div>
+
+                    <button type="submit" class="btn-enviar-corny">Mandar a la cabina</button>
+                </form>
+
+                <div id="mensaje-corny" class="mensaje-corny oculto"></div>
+
+                <div class="lista-pedidos-corny">
+                    <h3>Pedidos en fila para sonar</h3>
+                    <ul id="lista-temas-corny"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Carruseles por flechas en Inicio (rotación de tarjetas) ---
+            const carruseles = document.querySelectorAll(".carousel-container");
+
+            carruseles.forEach((carrusel) => {
+                const wrapper = carrusel.querySelector(".cards-wrapper");
+                const btnIzq = carrusel.querySelector(".arrow.left");
+                const btnDer = carrusel.querySelector(".arrow.right");
+
+                if (!wrapper || !btnIzq || !btnDer) return;
+
+                btnDer.addEventListener("click", () => {
+                    const primeraTarjeta = wrapper.firstElementChild;
+                    if (primeraTarjeta) {
+                        wrapper.appendChild(primeraTarjeta);
+                    }
+                });
+
+                btnIzq.addEventListener("click", () => {
+                    const ultimaTarjeta = wrapper.lastElementChild;
+                    if (ultimaTarjeta) {
+                        wrapper.prepend(ultimaTarjeta);
+                    }
+                });
+            });
+
+            // --- Buscador a páginas de categoría ---
+            const inputBuscador = document.getElementById("buscador-inicio") || document.querySelector(".search-bar input");
+
+            const rutasCategorias = [
+                { palabras: ["spray", "sprays", "fijador"], url: "spray.html" },
+                { palabras: ["oferta", "ofertas", "promo", "descuento"], url: "ofertas.html" },
+                { palabras: ["maquillaje", "maquillajes", "labial", "sombras"], url: "maquillajes.html" },
+                { palabras: ["calzado", "calzados", "zapato", "zapatos"], url: "calzado.html" }
+            ];
+
+            function irACategoriaBuscada(esEnter = false) {
+                if (!inputBuscador) return;
+
+                const texto = inputBuscador.value.trim().toLowerCase();
+                if (!texto) return;
+
+                const coincidenciaExacta = rutasCategorias.find((item) =>
+                    item.palabras.includes(texto)
+                );
+
+                const coincidenciaParcial = rutasCategorias.find((item) =>
+                    item.palabras.some((palabra) => palabra.startsWith(texto) || texto.includes(palabra))
+                );
+
+                const destino = coincidenciaExacta || (esEnter ? coincidenciaParcial : null);
+
+                if (destino) {
+                    window.location.href = destino.url;
+                }
+            }
+
+            if (inputBuscador) {
+                inputBuscador.addEventListener("input", () => {
+                    irACategoriaBuscada(false);
+                });
+
+                inputBuscador.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        irACategoriaBuscada(true);
+                    }
+                });
+            }
+
+            // --- Formulario Show de Corny Collins ---
+            const formCorny = document.getElementById("form-corny");
+            const listaTemas = document.getElementById("lista-temas-corny");
+            const mensajeCorny = document.getElementById("mensaje-corny");
+
+            if (!formCorny || !listaTemas) return;
+
+            const STORAGE_KEY = "pedidosCornyCollinsHairspray";
+
+            const pedidosIniciales = [
+                {
+                    nombre: "Link",
+                    apellido: "Larkin",
+                    barrio: "Baltimore",
+                    momento: "Pista abierta y baile",
+                    cancion: "Nice Kids in Town",
+                    artista: "The Corny Collins Show",
+                    dedicatoria: "¡A mover esos pies!"
+                }
+            ];
+
+            function obtenerPedidos() {
+                const guardados = localStorage.getItem(STORAGE_KEY);
+                if (!guardados) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidosIniciales));
+                    return pedidosIniciales;
+                }
+                return JSON.parse(guardados);
+            }
+
+            function renderizarPedidos(pedidos) {
+                listaTemas.innerHTML = "";
+                pedidos.forEach((pedido) => {
+                    const li = document.createElement("li");
+                    li.className = "item-pedido-corny";
+
+                    const textoDedicatoria = pedido.dedicatoria
+                        ? ` — "${pedido.dedicatoria}"`
+                        : "";
+
+                    li.innerHTML = `
+                        <span><strong>${pedido.cancion}</strong> (${pedido.artista}) · <em>${pedido.momento}</em></span>
+                        <span>Pedido por <strong>${pedido.nombre} ${pedido.apellido}</strong> (${pedido.barrio})${textoDedicatoria}</span>
+                    `;
+                    listaTemas.appendChild(li);
+                });
+            }
+
+            renderizarPedidos(obtenerPedidos());
+
+            formCorny.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const nuevoPedido = {
+                    nombre: document.getElementById("nombre-fan").value.trim(),
+                    apellido: document.getElementById("apellido-fan").value.trim(),
+                    barrio: document.getElementById("barrio-fan").value.trim(),
+                    momento: document.getElementById("momento-show").value,
+                    cancion: document.getElementById("cancion-pedida").value.trim(),
+                    artista: document.getElementById("artista-cancion").value.trim(),
+                    dedicatoria: document.getElementById("dedicatoria-corny").value.trim()
+                };
+
+                const pedidosActuales = obtenerPedidos();
+                pedidosActuales.unshift(nuevoPedido);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(pedidosActuales));
+                renderizarPedidos(pedidosActuales);
+
+                if (mensajeCorny) {
+                    mensajeCorny.textContent = `¡Recibido, ${nuevoPedido.nombre}! Corny ya anotó "${nuevoPedido.cancion}" para ${nuevoPedido.momento.toLowerCase()}.`;
+                    mensajeCorny.classList.remove("oculto");
+                }
+
+                formCorny.reset();
+            });
+        });
+    </script>
+</body>
+</html>

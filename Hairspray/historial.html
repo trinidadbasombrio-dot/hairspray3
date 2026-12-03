@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Historial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html" class="active">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-perfil">
+        <div class="tarjeta-usuario">
+            <div class="avatar-contenedor">
+                <img src="foto de perfil.jpg" alt="Foto de Perfil" class="foto-perfil">
+            </div>
+            <div class="datos-usuario">
+                <h2 id="hist-nombre">Nombre y apellido</h2>
+                <p id="hist-email" class="email-usuario">Historial de pedidos y actividad</p>
+            </div>
+            <a href="perfil.html" class="boton-editar-perfil">
+                ← Volver a Perfil
+            </a>
+        </div>
+
+        <section class="dp-panel">
+            <div class="hist-encabezado">
+                <div>
+                    <h3>Historial</h3>
+                    <p class="dp-subtitulo">Revisá tus pedidos, compras y movimientos recientes en la tienda.</p>
+                </div>
+                <button type="button" id="btn-limpiar-historial" class="btn-secundario">Limpiar historial</button>
+            </div>
+
+            <ul id="lista-historial" class="hist-lista"></ul>
+
+            <p id="hist-mensaje" class="dp-mensaje oculto" role="status"></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_HIST = "hairsprayHistorial";
+            const STORAGE_PERFIL = "hairsprayPerfil";
+
+            const listaHistorial = document.getElementById("lista-historial");
+            const btnLimpiar = document.getElementById("btn-limpiar-historial");
+            const mensaje = document.getElementById("hist-mensaje");
+            const histNombre = document.getElementById("hist-nombre");
+            const histEmail = document.getElementById("hist-email");
+
+            const perfilGuardado = JSON.parse(localStorage.getItem(STORAGE_PERFIL));
+            if (perfilGuardado) {
+                if (perfilGuardado.nombre) histNombre.textContent = perfilGuardado.nombre;
+                if (perfilGuardado.email) histEmail.textContent = perfilGuardado.email;
+            }
+
+            const historialInicial = [
+                {
+                    id: "HS-104",
+                    titulo: "Laca Fijadora Ultra Clutch",
+                    detalle: "Fijación extrafuerte · Entregado",
+                    fecha: "24/11/2026",
+                    total: "$14.000"
+                },
+                {
+                    id: "HS-103",
+                    titulo: "Set de Maquillaje Retro Star",
+                    detalle: "2x1 Especial · Completado",
+                    fecha: "18/11/2026",
+                    total: "$28.000"
+                },
+                {
+                    id: "HS-102",
+                    titulo: "Guillerminas Charol",
+                    detalle: "Brillo sutil y gran agarre · Completado",
+                    fecha: "10/11/2026",
+                    total: "$21.900"
+                }
+            ];
+
+            function obtenerHistorial() {
+                const guardado = localStorage.getItem(STORAGE_HIST);
+                if (!guardado) {
+                    localStorage.setItem(STORAGE_HIST, JSON.stringify(historialInicial));
+                    return historialInicial;
+                }
+                return JSON.parse(guardado);
+            }
+
+            function renderizarHistorial(items) {
+                listaHistorial.innerHTML = "";
+
+                if (!items.length) {
+                    listaHistorial.innerHTML = `
+                        <li class="hist-vacio">
+                            Todavía no tenés movimientos registrados en tu historial.
+                        </li>
+                    `;
+                    return;
+                }
+
+                items.forEach((item) => {
+                    const li = document.createElement("li");
+                    li.className = "hist-item";
+                    li.innerHTML = `
+                        <div class="hist-info">
+                            <span class="hist-codigo">#${item.id} · ${item.fecha}</span>
+                            <h4>${item.titulo}</h4>
+                            <p>${item.detalle}</p>
+                        </div>
+                        <div class="hist-total">${item.total}</div>
+                    `;
+                    listaHistorial.appendChild(li);
+                });
+            }
+
+            renderizarHistorial(obtenerHistorial());
+
+            if (btnLimpiar) {
+                btnLimpiar.addEventListener("click", () => {
+                    localStorage.setItem(STORAGE_HIST, JSON.stringify([]));
+                    renderizarHistorial([]);
+
+                    if (mensaje) {
+                        mensaje.textContent = "El historial se vació correctamente.";
+                        mensaje.classList.remove("oculto");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

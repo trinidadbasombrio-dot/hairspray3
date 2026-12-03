@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Calzados</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html" class="active">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-ofertas">
+        <div class="grilla-productos">
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 1.jpg" alt="Calzado 1">
+                </div>
+                <div class="info-producto">
+                    <h3>Zapatos Pista Baltimore</h3>
+                    <p class="descuento">Suela flexible para bailar</p>
+                    <p class="precio">$24.500</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 2.jpg" alt="Calzado 2">
+                </div>
+                <div class="info-producto">
+                    <h3>Merceditas Retro 60s</h3>
+                    <p class="descuento">Taco cómodo y tira clásica</p>
+                    <p class="precio">$22.800</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 3.jpg" alt="Calzado 3">
+                </div>
+                <div class="info-producto">
+                    <h3>Plataformas Showtime</h3>
+                    <p class="descuento">Estilo escénico vibrante</p>
+                    <p class="precio">$27.000</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 4.jpg" alt="Calzado 4">
+                </div>
+                <div class="info-producto">
+                    <h3>Guillerminas Charol</h3>
+                    <p class="descuento">Brillo sutil y gran agarre</p>
+                    <p class="precio">$21.900</p>
+                    <a href="#" class="boton-tarjeta" data-producto-destacado="guillerminas-charol">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 5.jpg" alt="Calzado 5">
+                </div>
+                <div class="info-producto">
+                    <h3>Botinetas Ritmo TV</h3>
+                    <p class="descuento">Livianas para todo el día</p>
+                    <p class="precio">$26.400</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 6.jpg" alt="Calzado 6">
+                </div>
+                <div class="info-producto">
+                    <h3>Sandalias Brillo Escenario</h3>
+                    <p class="descuento">Ajuste firme y elegante</p>
+                    <p class="precio">$23.500</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 7.jpg" alt="Calzado 7">
+                </div>
+                <div class="info-producto">
+                    <h3>Botas Tap Nicelodeon</h3>
+                    <p class="descuento">Ritmo firme y estilo clásico</p>
+                    <p class="precio">$28.900</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="calzado 8.jpg" alt="Calzado 8">
+                </div>
+                <div class="info-producto">
+                    <h3>Stilettos Chicle Pop</h3>
+                    <p class="descuento">Toque retro para salir</p>
+                    <p class="precio">$25.600</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal ampliado solo para Guillerminas Charol -->
+    <div id="modal-producto-destacado" class="modal-producto oculto" aria-hidden="true">
+        <div class="modal-producto-caja">
+            <button type="button" id="cerrar-modal-producto" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+            <div class="modal-producto-contenido">
+                <div class="modal-producto-img-wrap">
+                    <img id="modal-img" src="calzado 4.jpg" alt="Guillerminas Charol">
+                </div>
+                <div class="modal-producto-info">
+                    <span class="modal-badge">Edición Destacada · Pista &amp; Estilo</span>
+                    <h2 id="modal-titulo">Guillerminas Charol</h2>
+                    <p id="modal-subtitulo" class="modal-subtitulo">Brillo sutil y gran agarre</p>
+                    <p id="modal-precio" class="modal-precio">$21.900</p>
+                    <p id="modal-descripcion" class="modal-descripcion">
+                        Diseño clásico en charol con brillo sutil y suela de gran agarre para moverte con seguridad, comodidad y elegancia en cada paso.
+                    </p>
+                    <button type="button" id="btn-volver-grilla" class="modal-btn-accion">Volver a la tienda</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("modal-producto-destacado");
+            const btnCerrar = document.getElementById("cerrar-modal-producto");
+            const btnVolver = document.getElementById("btn-volver-grilla");
+            const enlaceGuillerminas = document.querySelector('[data-producto-destacado="guillerminas-charol"]');
+
+            if (!modal || !enlaceGuillerminas) return;
+
+            function abrirModalProducto() {
+                modal.classList.remove("oculto");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function cerrarModalProducto() {
+                modal.classList.add("oculto");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            enlaceGuillerminas.addEventListener("click", (e) => {
+                e.preventDefault();
+                abrirModalProducto();
+            });
+
+            if (btnCerrar) btnCerrar.addEventListener("click", cerrarModalProducto);
+            if (btnVolver) btnVolver.addEventListener("click", cerrarModalProducto);
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    cerrarModalProducto();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && !modal.classList.contains("oculto")) {
+                    cerrarModalProducto();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

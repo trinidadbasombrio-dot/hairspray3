@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Datos Personales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html" class="active">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-perfil">
+        <div class="tarjeta-usuario">
+            <div class="avatar-contenedor">
+                <img src="foto de perfil.jpg" alt="Foto de Perfil" class="foto-perfil">
+            </div>
+            <div class="datos-usuario">
+                <h2 id="dp-resumen-nombre">Nombre y apellido</h2>
+                <p id="dp-resumen-email" class="email-usuario">email</p>
+            </div>
+            <a href="perfil.html" class="boton-editar-perfil">
+                ← Volver a Perfil
+            </a>
+        </div>
+
+        <section class="dp-panel">
+            <h3>Datos Personales</h3>
+            <p class="dp-subtitulo">Completá o actualizá tu información de contacto y envío para el club de fans y la tienda.</p>
+
+            <form id="form-datos-personales" class="dp-form">
+                <div class="dp-fila">
+                    <div class="campo-form dp-campo">
+                        <label for="dp-nombre">Nombre</label>
+                        <input type="text" id="dp-nombre" placeholder="Ej: Tracy">
+                    </div>
+
+                    <div class="campo-form dp-campo">
+                        <label for="dp-apellido">Apellido</label>
+                        <input type="text" id="dp-apellido" placeholder="Ej: Turnblad">
+                    </div>
+                </div>
+
+                <div class="dp-fila">
+                    <div class="campo-form dp-campo">
+                        <label for="dp-email">Correo electrónico</label>
+                        <input type="email" id="dp-email" placeholder="nombre@ejemplo.com">
+                    </div>
+
+                    <div class="campo-form dp-campo">
+                        <label for="dp-telefono">Teléfono</label>
+                        <input type="tel" id="dp-telefono" placeholder="Ej: +54 11 5555-5555">
+                    </div>
+                </div>
+
+                <div class="dp-fila">
+                    <div class="campo-form dp-campo">
+                        <label for="dp-barrio">Barrio / Ciudad</label>
+                        <input type="text" id="dp-barrio" placeholder="Ej: Haedo / Baltimore">
+                    </div>
+
+                    <div class="campo-form dp-campo">
+                        <label for="dp-direccion">Dirección de envío</label>
+                        <input type="text" id="dp-direccion" placeholder="Calle y altura">
+                    </div>
+                </div>
+
+                <div class="dp-acciones">
+                    <a href="perfil.html" class="btn-secundario">Volver</a>
+                    <button type="submit" class="btn-guardar">Guardar datos personales</button>
+                </div>
+            </form>
+
+            <p id="dp-mensaje" class="dp-mensaje oculto" role="status"></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_DP = "hairsprayDatosPersonales";
+            const STORAGE_PERFIL = "hairsprayPerfil";
+
+            const form = document.getElementById("form-datos-personales");
+            const mensaje = document.getElementById("dp-mensaje");
+            const resumenNombre = document.getElementById("dp-resumen-nombre");
+            const resumenEmail = document.getElementById("dp-resumen-email");
+
+            const campos = {
+                nombre: document.getElementById("dp-nombre"),
+                apellido: document.getElementById("dp-apellido"),
+                email: document.getElementById("dp-email"),
+                telefono: document.getElementById("dp-telefono"),
+                barrio: document.getElementById("dp-barrio"),
+                direccion: document.getElementById("dp-direccion")
+            };
+
+            const dpGuardados = JSON.parse(localStorage.getItem(STORAGE_DP)) || {};
+            const perfilGuardado = JSON.parse(localStorage.getItem(STORAGE_PERFIL)) || {};
+
+            if (dpGuardados.nombre) campos.nombre.value = dpGuardados.nombre;
+            if (dpGuardados.apellido) campos.apellido.value = dpGuardados.apellido;
+            if (dpGuardados.email) {
+                campos.email.value = dpGuardados.email;
+            } else if (perfilGuardado.email && perfilGuardado.email !== "email ✏️") {
+                campos.email.value = perfilGuardado.email;
+            }
+            if (dpGuardados.telefono) campos.telefono.value = dpGuardados.telefono;
+            if (dpGuardados.barrio) campos.barrio.value = dpGuardados.barrio;
+            if (dpGuardados.direccion) campos.direccion.value = dpGuardados.direccion;
+
+            if (!campos.nombre.value && perfilGuardado.nombre && perfilGuardado.nombre !== "Nombre y apellido") {
+                const partes = perfilGuardado.nombre.trim().split(/\s+/);
+                campos.nombre.value = partes.shift() || "";
+                campos.apellido.value = partes.join(" ");
+            }
+
+            function actualizarResumen() {
+                const nombreCompleto = `${campos.nombre.value.trim()} ${campos.apellido.value.trim()}`.trim();
+                resumenNombre.textContent = nombreCompleto || perfilGuardado.nombre || "Nombre y apellido";
+                resumenEmail.textContent = campos.email.value.trim() || perfilGuardado.email || "email";
+            }
+
+            actualizarResumen();
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const datos = {
+                    nombre: campos.nombre.value.trim(),
+                    apellido: campos.apellido.value.trim(),
+                    email: campos.email.value.trim(),
+                    telefono: campos.telefono.value.trim(),
+                    barrio: campos.barrio.value.trim(),
+                    direccion: campos.direccion.value.trim()
+                };
+
+                localStorage.setItem(STORAGE_DP, JSON.stringify(datos));
+
+                const nombreCompleto = `${datos.nombre} ${datos.apellido}`.trim();
+                localStorage.setItem(STORAGE_PERFIL, JSON.stringify({
+                    nombre: nombreCompleto || perfilGuardado.nombre || "Nombre y apellido",
+                    email: datos.email || perfilGuardado.email || "email ✏️"
+                }));
+
+                actualizarResumen();
+
+                if (mensaje) {
+                    mensaje.textContent = "¡Listo! Tus datos personales quedaron guardados.";
+                    mensaje.classList.remove("oculto");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

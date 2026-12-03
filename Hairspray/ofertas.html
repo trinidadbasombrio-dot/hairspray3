@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Ofertas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html" class="active">Ofertas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-ofertas">
+        <div class="grilla-productos">
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 1.jpg" alt="Laca Fijadora Ultra Clutch">
+                </div>
+                <div class="info-producto">
+                    <h3>Laca Fijadora Ultra Clutch</h3>
+                    <p class="descuento">20% OFF</p>
+                    <p class="precio">$14.500 <span class="precio-anterior">(Antes $18.100)</span></p>
+                    <a href="#" class="boton-tarjeta">¡Lo quiero! / Ver oferta</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="maquillajes 1.jpg" alt="Set de Maquillaje Retro Star">
+                </div>
+                <div class="info-producto">
+                    <h3>Set de Maquillaje Retro Star</h3>
+                    <p class="descuento">2x1 Especial</p>
+                    <p class="precio">$28.000</p>
+                    <a href="#" class="boton-tarjeta" data-producto-destacado="set-retro-star">Agregar al carrito</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="zapatos 1.jpg" alt="Zapatos de Baile Swing 60s">
+                </div>
+                <div class="info-producto">
+                    <h3>Zapatos de Baile Swing 60s</h3>
+                    <p class="descuento">Envío Gratis</p>
+                    <p class="precio">$65.000 <span class="precio-anterior">(Antes $82.000)</span></p>
+                    <a href="#" class="boton-tarjeta">Comprar ahora</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 2.jpg" alt="Laca Golden Sheen Brillo Dorado">
+                </div>
+                <div class="info-producto">
+                    <h3>Laca Golden Sheen Brillo Dorado</h3>
+                    <p class="descuento">Edición Limitada</p>
+                    <p class="precio">$16.800 <span class="precio-anterior">(Antes $21.000)</span></p>
+                    <a href="#" class="boton-tarjeta">¡Consíguelo ya!</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="zapatos 2.jpg" alt="Zapatos Violeta Vintage">
+                </div>
+                <div class="info-producto">
+                    <h3>Zapatos Violeta Vintage</h3>
+                    <p class="descuento">15% OFF</p>
+                    <p class="precio">$52.000</p>
+                    <a href="#" class="boton-tarjeta">¡Lo quiero!</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="maquillajes 2.jpg" alt="Labiales Retro Color">
+                </div>
+                <div class="info-producto">
+                    <h3>Labiales Retro Color</h3>
+                    <p class="descuento">3x2 Promoción</p>
+                    <p class="precio">$18.500</p>
+                    <a href="#" class="boton-tarjeta">Agregar al carrito</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="Brochas 1.jpg" alt="Set de Brochas Neón">
+                </div>
+                <div class="info-producto">
+                    <h3>Set de Brochas Neón</h3>
+                    <p class="descuento">25% OFF</p>
+                    <p class="precio">$22.000</p>
+                    <a href="#" class="boton-tarjeta">Ver oferta</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 3.jpg" alt="Dúo de Lacas Hairspray">
+                </div>
+                <div class="info-producto">
+                    <h3>Dúo de Lacas Hairspray</h3>
+                    <p class="descuento">Combo Especial</p>
+                    <p class="precio">$30.000</p>
+                    <a href="#" class="boton-tarjeta">¡Consíguelo ya!</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal ampliado solo para Set de Maquillaje Retro Star -->
+    <div id="modal-producto-destacado" class="modal-producto oculto" aria-hidden="true">
+        <div class="modal-producto-caja">
+            <button type="button" id="cerrar-modal-producto" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+            <div class="modal-producto-contenido">
+                <div class="modal-producto-img-wrap">
+                    <img id="modal-img" src="maquillajes 1.jpg" alt="Set de Maquillaje Retro Star">
+                </div>
+                <div class="modal-producto-info">
+                    <span class="modal-badge">Edición Destacada · 2x1 Especial</span>
+                    <h2 id="modal-titulo">Set de Maquillaje Retro Star</h2>
+                    <p id="modal-subtitulo" class="modal-subtitulo">2x1 Especial</p>
+                    <p id="modal-precio" class="modal-precio">$28.000</p>
+                    <p id="modal-descripcion" class="modal-descripcion">
+                        Kit completo de maquillaje inspirados en el brillo de los 60s con colores vibrantes, pigmentación intensa y acabado ideal para lucir en el show y en la pista.
+                    </p>
+                    <button type="button" id="btn-volver-grilla" class="modal-btn-accion">Volver a la tienda</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("modal-producto-destacado");
+            const btnCerrar = document.getElementById("cerrar-modal-producto");
+            const btnVolver = document.getElementById("btn-volver-grilla");
+            const enlaceRetroStar = document.querySelector('[data-producto-destacado="set-retro-star"]');
+
+            if (!modal || !enlaceRetroStar) return;
+
+            function abrirModalProducto() {
+                modal.classList.remove("oculto");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function cerrarModalProducto() {
+                modal.classList.add("oculto");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            enlaceRetroStar.addEventListener("click", (e) => {
+                e.preventDefault();
+                abrirModalProducto();
+            });
+
+            if (btnCerrar) btnCerrar.addEventListener("click", cerrarModalProducto);
+            if (btnVolver) btnVolver.addEventListener("click", cerrarModalProducto);
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    cerrarModalProducto();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && !modal.classList.contains("oculto")) {
+                    cerrarModalProducto();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
