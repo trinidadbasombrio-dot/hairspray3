@@ -1,0 +1,60 @@
+<script>
+  const btnEditar = document.getElementById("btn-editar-perfil");
+  const modal = document.getElementById("modal-editar-perfil");
+  const btnCerrar = document.getElementById("cerrar-modal-perfil");
+  const btnCancelar = document.getElementById("cancelar-editar-perfil");
+  const form = document.getElementById("form-editar-perfil");
+
+  const textoNombre = document.getElementById("perfil-nombre");
+  const textoEmail = document.getElementById("perfil-email");
+  const inputNombre = document.getElementById("input-nombre");
+  const inputEmail = document.getElementById("input-email");
+
+  // Cargar datos guardados si existen
+  const datosGuardados = JSON.parse(localStorage.getItem("hairsprayPerfil"));
+  if (datosGuardados) {
+    if (datosGuardados.nombre && textoNombre) textoNombre.textContent = datosGuardados.nombre;
+    if (datosGuardados.email && textoEmail) textoEmail.textContent = datosGuardados.email;
+  }
+
+  function abrirModal() {
+    if (inputNombre && textoNombre) {
+      inputNombre.value = textoNombre.textContent.trim() === "Nombre y apellido" ? "" : textoNombre.textContent.trim();
+    }
+    if (inputEmail && textoEmail) {
+      inputEmail.value = textoEmail.textContent.trim() === "email" ? "" : textoEmail.textContent.trim();
+    }
+    modal.classList.add("activo");
+    modal.setAttribute("aria-hidden", "false");
+    inputNombre.focus();
+  }
+
+  function cerrarModal() {
+    modal.classList.remove("activo");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  btnEditar.addEventListener("click", abrirModal);
+  btnCerrar.addEventListener("click", cerrarModal);
+  btnCancelar.addEventListener("click", cerrarModal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) cerrarModal();
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nuevoNombre = inputNombre.value.trim();
+    const nuevoEmail = inputEmail.value.trim();
+
+    if (textoNombre) textoNombre.textContent = nuevoNombre;
+    if (textoEmail) textoEmail.textContent = nuevoEmail;
+
+    localStorage.setItem("hairsprayPerfil", JSON.stringify({
+      nombre: nuevoNombre,
+      email: nuevoEmail
+    }));
+
+    cerrarModal();
+  });
+</script>

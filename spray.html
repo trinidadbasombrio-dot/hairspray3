@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Spray</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html" class="active">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-ofertas">
+        <div class="grilla-productos">
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 1.jpg" alt="Spray 1">
+                </div>
+                <div class="info-producto">
+                    <h3>Laca Fijadora Ultra Clutch</h3>
+                    <p class="descuento">Fijación extrafuerte</p>
+                    <p class="precio">$14.000</p>
+                    <a href="#" class="boton-tarjeta" data-producto-destacado="laca-ultra-clutch">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 2.jpg" alt="Spray 2">
+                </div>
+                <div class="info-producto">
+                    <h3>Spray Volumen Retro</h3>
+                    <p class="descuento">Efecto volumen 60s</p>
+                    <p class="precio">$15.500</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 3.jpg" alt="Spray 3">
+                </div>
+                <div class="info-producto">
+                    <h3>Laca Brillo Dorado</h3>
+                    <p class="descuento">Acabado luminoso</p>
+                    <p class="precio">$16.000</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 4.jpg" alt="Spray 4">
+                </div>
+                <div class="info-producto">
+                    <h3>Spray Peinado Clásico</h3>
+                    <p class="descuento">Control todo el día</p>
+                    <p class="precio">$13.800</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 5.jpg" alt="Spray 5">
+                </div>
+                <div class="info-producto">
+                    <h3>Laca Fijación Musical</h3>
+                    <p class="descuento">Antihumedad y brillo</p>
+                    <p class="precio">$14.800</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 6.jpg" alt="Spray 6">
+                </div>
+                <div class="info-producto">
+                    <h3>Spray Escenario Pro</h3>
+                    <p class="descuento">Larga duración</p>
+                    <p class="precio">$16.500</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 7.jpg" alt="Spray 7">
+                </div>
+                <div class="info-producto">
+                    <h3>Bruma Texturizante Baltimore</h3>
+                    <p class="descuento">Cuerpo y movimiento</p>
+                    <p class="precio">$15.200</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-producto">
+                <div class="imagen-producto">
+                    <img src="spray 8.jpg" alt="Spray 8">
+                </div>
+                <div class="info-producto">
+                    <h3>Laca Brillo Escenario</h3>
+                    <p class="descuento">Acabado satinado</p>
+                    <p class="precio">$17.000</p>
+                    <a href="#" class="boton-tarjeta">Ver producto</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal ampliado solo para Laca Fijadora Ultra Clutch -->
+    <div id="modal-producto-destacado" class="modal-producto oculto" aria-hidden="true">
+        <div class="modal-producto-caja">
+            <button type="button" id="cerrar-modal-producto" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+            <div class="modal-producto-contenido">
+                <div class="modal-producto-img-wrap">
+                    <img id="modal-img" src="spray 1.jpg" alt="Laca Fijadora Ultra Clutch">
+                </div>
+                <div class="modal-producto-info">
+                    <span class="modal-badge">Edición Destacada · Baltimore</span>
+                    <h2 id="modal-titulo">Laca Fijadora Ultra Clutch</h2>
+                    <p id="modal-subtitulo" class="modal-subtitulo">Fijación extrafuerte</p>
+                    <p id="modal-precio" class="modal-precio">$14.000</p>
+                    <p id="modal-descripcion" class="modal-descripcion">
+                        Fórmula de fijación extrafuerte pensada para aguantar peinados con volumen, movimiento y brillo todo el día y toda la noche en la pista.
+                    </p>
+                    <button type="button" id="btn-volver-grilla" class="modal-btn-accion">Volver a la tienda</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("modal-producto-destacado");
+            const btnCerrar = document.getElementById("cerrar-modal-producto");
+            const btnVolver = document.getElementById("btn-volver-grilla");
+            const enlaceUltraClutch = document.querySelector('[data-producto-destacado="laca-ultra-clutch"]');
+
+            if (!modal || !enlaceUltraClutch) return;
+
+            function abrirModalProducto() {
+                modal.classList.remove("oculto");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function cerrarModalProducto() {
+                modal.classList.add("oculto");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            enlaceUltraClutch.addEventListener("click", (e) => {
+                e.preventDefault();
+                abrirModalProducto();
+            });
+
+            if (btnCerrar) btnCerrar.addEventListener("click", cerrarModalProducto);
+            if (btnVolver) btnVolver.addEventListener("click", cerrarModalProducto);
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    cerrarModalProducto();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && !modal.classList.contains("oculto")) {
+                    cerrarModalProducto();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

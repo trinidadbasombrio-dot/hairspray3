@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html" class="active">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-perfil">
+        <div class="tarjeta-usuario">
+            <div class="avatar-contenedor">
+                <img src="foto de perfil.jpg" alt="Foto de Perfil" class="foto-perfil">
+            </div>
+            <div class="datos-usuario">
+                <h2 id="perfil-nombre">Nombre y apellido</h2>
+                <p id="perfil-email" class="email-usuario">email ✏️</p>
+            </div>
+            <a href="#" id="btn-editar-perfil" class="boton-editar-perfil">
+                ✏️ Editar perfil 🎵
+            </a>
+        </div>
+
+        <div class="menu-perfil">
+            <a href="datos-personales.html" class="opcion-perfil">
+                <span class="icono-texto">👤 Datos Personales</span>
+                <span class="flechas">>>></span>
+            </a>
+           <a href="historial.html" class="opcion-perfil">
+                <span class="icono-texto">🕒 Historial</span>
+                <span class="flechas">>>></span>
+            </a>
+            <a href="notificaciones.html" class="opcion-perfil">
+                <span class="icono-texto">🔔 Notificaciones</span>
+                <span class="flechas">>>></span>
+            </a>
+           <a href="configuraciones.html" class="opcion-perfil">
+                <span class="icono-texto">⚙️ Configuraciones</span>
+                <span class="flechas">>>></span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Formulario Modal para Editar Perfil -->
+    <div id="modal-editar-perfil" class="modal-perfil" aria-hidden="true">
+        <div class="modal-perfil-caja">
+            <button type="button" id="cerrar-modal-perfil" class="cerrar-modal" aria-label="Cerrar">✕</button>
+            <h3>Editar perfil</h3>
+
+            <form id="form-editar-perfil">
+                <div class="campo-form">
+                    <label for="input-nombre">Nombre y apellido</label>
+                    <input type="text" id="input-nombre" name="nombre" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="input-email">Correo electrónico o usuario</label>
+                    <input type="text" id="input-email" name="email" required>
+                </div>
+
+                <div class="acciones-modal">
+                    <button type="button" id="cancelar-editar-perfil" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-guardar">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const btnEditar = document.getElementById("btn-editar-perfil");
+        const modal = document.getElementById("modal-editar-perfil");
+        const btnCerrar = document.getElementById("cerrar-modal-perfil");
+        const btnCancelar = document.getElementById("cancelar-editar-perfil");
+        const form = document.getElementById("form-editar-perfil");
+
+        const textoNombre = document.getElementById("perfil-nombre");
+        const textoEmail = document.getElementById("perfil-email");
+        const inputNombre = document.getElementById("input-nombre");
+        const inputEmail = document.getElementById("input-email");
+
+        const datosGuardados = JSON.parse(localStorage.getItem("hairsprayPerfil"));
+        if (datosGuardados) {
+            if (datosGuardados.nombre) textoNombre.textContent = datosGuardados.nombre;
+            if (datosGuardados.email) textoEmail.textContent = datosGuardados.email;
+        }
+
+        function abrirModal(e) {
+            if (e) e.preventDefault();
+            const nombreActual = textoNombre.textContent.trim();
+            const emailActual = textoEmail.textContent.trim();
+
+            inputNombre.value = nombreActual === "Nombre y apellido" ? "" : nombreActual;
+            inputEmail.value = emailActual === "email ✏️" ? "" : emailActual;
+
+            modal.classList.add("activo");
+            modal.setAttribute("aria-hidden", "false");
+            inputNombre.focus();
+        }
+
+        function cerrarModal() {
+            modal.classList.remove("activo");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        btnEditar.addEventListener("click", abrirModal);
+        btnCerrar.addEventListener("click", cerrarModal);
+        btnCancelar.addEventListener("click", cerrarModal);
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) cerrarModal();
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            textoNombre.textContent = inputNombre.value.trim();
+            textoEmail.textContent = inputEmail.value.trim();
+
+            localStorage.setItem("hairsprayPerfil", JSON.stringify({
+                nombre: textoNombre.textContent,
+                email: textoEmail.textContent
+            }));
+
+            cerrarModal();
+        });
+    </script>
+</body>
+</html>

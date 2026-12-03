@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Notificaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html" class="active">Perfil</a></li>
+                <li><a href="configuraciones.html">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-perfil">
+        <div class="tarjeta-usuario">
+            <div class="avatar-contenedor">
+                <img src="foto de perfil.jpg" alt="Foto de Perfil" class="foto-perfil">
+            </div>
+            <div class="datos-usuario">
+                <h2 id="notif-nombre">Nombre y apellido</h2>
+                <p id="notif-email" class="email-usuario">Centro de notificaciones</p>
+            </div>
+            <a href="perfil.html" class="boton-editar-perfil">
+                ← Volver a Perfil
+            </a>
+        </div>
+
+        <section class="dp-panel">
+            <div class="hist-encabezado">
+                <div>
+                    <h3>Notificaciones</h3>
+                    <p class="dp-subtitulo">Elegí qué avisos querés recibir y revisá tus últimas novedades.</p>
+                </div>
+                <button type="button" id="btn-marcar-leidas" class="btn-secundario">Marcar todas leídas</button>
+            </div>
+
+            <form id="form-preferencias-notif" class="notif-prefs">
+                <label class="notif-check">
+                    <input type="checkbox" id="pref-ofertas">
+                    <span>Ofertas especiales, 2x1 y descuentos de la tienda</span>
+                </label>
+                <label class="notif-check">
+                    <input type="checkbox" id="pref-pedidos">
+                    <span>Estado de pedidos y envíos</span>
+                </label>
+                <label class="notif-check">
+                    <input type="checkbox" id="pref-novedades">
+                    <span>Lanzamientos de lacas, maquillaje y calzado retro</span>
+                </label>
+                <div class="dp-acciones">
+                    <button type="submit" class="btn-guardar">Guardar preferencias</button>
+                </div>
+            </form>
+
+            <ul id="lista-notificaciones" class="hist-lista"></ul>
+
+            <p id="notif-mensaje" class="dp-mensaje oculto" role="status"></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_NOTIF = "hairsprayNotificaciones";
+            const STORAGE_PREFS = "hairsprayPrefsNotif";
+            const STORAGE_PERFIL = "hairsprayPerfil";
+
+            const listaNotif = document.getElementById("lista-notificaciones");
+            const btnMarcarLeidas = document.getElementById("btn-marcar-leidas");
+            const formPrefs = document.getElementById("form-preferencias-notif");
+            const mensaje = document.getElementById("notif-mensaje");
+            const notifNombre = document.getElementById("notif-nombre");
+            const notifEmail = document.getElementById("notif-email");
+
+            const prefOfertas = document.getElementById("pref-ofertas");
+            const prefPedidos = document.getElementById("pref-pedidos");
+            const prefNovedades = document.getElementById("pref-novedades");
+
+            const perfilGuardado = JSON.parse(localStorage.getItem(STORAGE_PERFIL));
+            if (perfilGuardado) {
+                if (perfilGuardado.nombre) notifNombre.textContent = perfilGuardado.nombre;
+                if (perfilGuardado.email) notifEmail.textContent = perfilGuardado.email;
+            }
+
+            const prefsIniciales = {
+                ofertas: true,
+                pedidos: true,
+                novedades: true
+            };
+
+            const prefsGuardadas = JSON.parse(localStorage.getItem(STORAGE_PREFS)) || prefsIniciales;
+            prefOfertas.checked = Boolean(prefsGuardadas.ofertas);
+            prefPedidos.checked = Boolean(prefsGuardadas.pedidos);
+            prefNovedades.checked = Boolean(prefsGuardadas.novedades);
+
+            const notifIniciales = [
+                {
+                    id: "N-01",
+                    titulo: "2x1 Especial en Set de Maquillaje Retro Star",
+                    detalle: "Promo activa en la sección de Ofertas por tiempo limitado.",
+                    fecha: "Hoy",
+                    leida: false
+                },
+                {
+                    id: "N-02",
+                    titulo: "Tu pedido #HS-104 fue entregado",
+                    detalle: "Laca Fijadora Ultra Clutch entregada sin inconvenientes.",
+                    fecha: "24/11/2026",
+                    leida: false
+                },
+                {
+                    id: "N-03",
+                    titulo: "Llegaron las Guillerminas Charol",
+                    detalle: "Disponibles en Calzados con brillo sutil y gran agarre.",
+                    fecha: "10/11/2026",
+                    leida: true
+                }
+            ];
+
+            function obtenerNotificaciones() {
+                const guardado = localStorage.getItem(STORAGE_NOTIF);
+                if (!guardado) {
+                    localStorage.setItem(STORAGE_NOTIF, JSON.stringify(notifIniciales));
+                    return notifIniciales;
+                }
+                return JSON.parse(guardado);
+            }
+
+            function mostrarAviso(texto) {
+                if (!mensaje) return;
+                mensaje.textContent = texto;
+                mensaje.classList.remove("oculto");
+            }
+
+            function renderizarNotificaciones(items) {
+                listaNotif.innerHTML = "";
+
+                items.forEach((item) => {
+                    const li = document.createElement("li");
+                    li.className = item.leida ? "hist-item notif-leida" : "hist-item";
+                    li.innerHTML = `
+                        <div class="hist-info">
+                            <span class="hist-codigo">${item.fecha}${item.leida ? " · Leída" : " · Nueva"}</span>
+                            <h4>${item.titulo}</h4>
+                            <p>${item.detalle}</p>
+                        </div>
+                        <div class="hist-total">${item.leida ? "✓" : "•"}</div>
+                    `;
+                    listaNotif.appendChild(li);
+                });
+            }
+
+            renderizarNotificaciones(obtenerNotificaciones());
+
+            formPrefs.addEventListener("submit", (e) => {
+                e.preventDefault();
+                localStorage.setItem(STORAGE_PREFS, JSON.stringify({
+                    ofertas: prefOfertas.checked,
+                    pedidos: prefPedidos.checked,
+                    novedades: prefNovedades.checked
+                }));
+                mostrarAviso("¡Listo! Tus preferencias de notificaciones quedaron guardadas.");
+            });
+
+            btnMarcarLeidas.addEventListener("click", () => {
+                const actualizadas = obtenerNotificaciones().map((n) => ({ ...n, leida: true }));
+                localStorage.setItem(STORAGE_NOTIF, JSON.stringify(actualizadas));
+                renderizarNotificaciones(actualizadas);
+                mostrarAviso("Todas las notificaciones quedaron marcadas como leídas.");
+            });
+        });
+    </script>
+</body>
+</html>

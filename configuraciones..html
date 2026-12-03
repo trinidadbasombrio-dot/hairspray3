@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hairspray - Configuraciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="titulo.png" alt="Hairspray Logo" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="categorias.html">Categorías</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="configuraciones.html" class="active">Configuraciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="seccion-perfil">
+        <div class="tarjeta-usuario">
+            <div class="avatar-contenedor">
+                <img src="foto de perfil.jpg" alt="Foto de Perfil" class="foto-perfil">
+            </div>
+            <div class="datos-usuario">
+                <h2 id="conf-nombre">Nombre y apellido</h2>
+                <p id="conf-email" class="email-usuario">Preferencias de la cuenta</p>
+            </div>
+            <a href="perfil.html" class="boton-editar-perfil">
+                ← Volver a Perfil
+            </a>
+        </div>
+
+        <section class="dp-panel">
+            <h3>Configuraciones</h3>
+            <p class="dp-subtitulo">Ajustá las preferencias generales de visualización y administración de tu cuenta local.</p>
+
+            <form id="form-configuraciones">
+                <div class="dp-fila">
+                    <div class="campo-form dp-campo">
+                        <label for="conf-idioma">Idioma de la interfaz</label>
+                        <select id="conf-idioma" class="conf-select">
+                            <option value="es">Español (Argentina)</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-form dp-campo">
+                        <label for="conf-moneda">Formato de precios</label>
+                        <select id="conf-moneda" class="conf-select">
+                            <option value="ARS">Pesos ($ ARS)</option>
+                            <option value="USD">Referencia (USD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="notif-prefs">
+                    <label class="notif-check">
+                        <input type="checkbox" id="conf-animaciones">
+                        <span>Mantener transiciones y efectos visuales activos</span>
+                    </label>
+                    <label class="notif-check">
+                        <input type="checkbox" id="conf-recordar-sesion">
+                        <span>Recordar mis datos de perfil y preferencias en este navegador</span>
+                    </label>
+                </div>
+
+                <div class="dp-acciones">
+                    <button type="button" id="btn-restablecer-datos" class="btn-secundario">Borrar datos guardados</button>
+                    <button type="submit" class="btn-guardar">Guardar configuración</button>
+                </div>
+            </form>
+
+            <p id="conf-mensaje" class="dp-mensaje oculto" role="status"></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hairspray. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_CONF = "hairsprayConfiguraciones";
+            const STORAGE_PERFIL = "hairsprayPerfil";
+
+            const formConf = document.getElementById("form-configuraciones");
+            const btnRestablecer = document.getElementById("btn-restablecer-datos");
+            const mensaje = document.getElementById("conf-mensaje");
+            const confNombre = document.getElementById("conf-nombre");
+            const confEmail = document.getElementById("conf-email");
+
+            const selectIdioma = document.getElementById("conf-idioma");
+            const selectMoneda = document.getElementById("conf-moneda");
+            const checkAnim = document.getElementById("conf-animaciones");
+            const checkRecordar = document.getElementById("conf-recordar-sesion");
+
+            const perfilGuardado = JSON.parse(localStorage.getItem(STORAGE_PERFIL));
+            if (perfilGuardado) {
+                if (perfilGuardado.nombre) confNombre.textContent = perfilGuardado.nombre;
+                if (perfilGuardado.email) confEmail.textContent = perfilGuardado.email;
+            }
+
+            const confInicial = {
+                idioma: "es",
+                moneda: "ARS",
+                animaciones: true,
+                recordarSesion: true
+            };
+
+            const confGuardada = JSON.parse(localStorage.getItem(STORAGE_CONF)) || confInicial;
+            selectIdioma.value = confGuardada.idioma || "es";
+            selectMoneda.value = confGuardada.moneda || "ARS";
+            checkAnim.checked = confGuardada.animaciones !== false;
+            checkRecordar.checked = confGuardada.recordarSesion !== false;
+
+            function mostrarAviso(texto) {
+                if (!mensaje) return;
+                mensaje.textContent = texto;
+                mensaje.classList.remove("oculto");
+            }
+
+            formConf.addEventListener("submit", (e) => {
+                e.preventDefault();
+                localStorage.setItem(STORAGE_CONF, JSON.stringify({
+                    idioma: selectIdioma.value,
+                    moneda: selectMoneda.value,
+                    animaciones: checkAnim.checked,
+                    recordarSesion: checkRecordar.checked
+                }));
+                mostrarAviso("¡Listo! Tus configuraciones quedaron guardadas.");
+            });
+
+            btnRestablecer.addEventListener("click", () => {
+                localStorage.removeItem(STORAGE_PERFIL);
+                localStorage.removeItem("hairsprayDatosPersonales");
+                localStorage.removeItem("hairsprayHistorial");
+                localStorage.removeItem("hairsprayNotificaciones");
+                localStorage.removeItem("hairsprayPrefsNotif");
+                localStorage.removeItem(STORAGE_CONF);
+
+                confNombre.textContent = "Nombre y apellido";
+                confEmail.textContent = "Preferencias de la cuenta";
+                selectIdioma.value = "es";
+                selectMoneda.value = "ARS";
+                checkAnim.checked = true;
+                checkRecordar.checked = true;
+
+                mostrarAviso("Se limpiaron los datos guardados en este navegador.");
+            });
+        });
+    </script>
+</body>
+</html>
